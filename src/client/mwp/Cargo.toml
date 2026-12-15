@@ -2,5 +2,10 @@
 name = "mwp"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.95"
 
 [dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+clap = { version = "4", features = ["derive"] }
+serde_json = "1"
+yaml-rust2 = { version = "0.10", default-features = false }
