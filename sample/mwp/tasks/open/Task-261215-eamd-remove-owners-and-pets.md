@@ -24,10 +24,7 @@ Remove registrations made by mistake, without losing the history of pets that we
 ## Scope
 - Includes: removing a pet; removing an owner together with their pets
 - Excludes: removing appointments; undoing a removal
-- Changes rules:
-  - `customers#FR-05`: none → a pet that has any appointment, in any status, cannot be removed.
-  - `customers#FR-06`: none → removing an owner also removes their pets; if one of them cannot be removed, nothing is removed.
-  - `ui#FR-10`: none → removing asks for confirmation and names what will be removed; when it is not possible, the screen says why.
+- Changes rules: none; implements `customers#FR-05`, `customers#FR-06`, `ui#FR-10`, which the modules describe as *planned*
 - New dependencies: none
 
 `customers` cannot import `appointments`, which already depends on it. `appointments` offers a function that lists the pets with appointments, and `ui` passes the result to `customers`.
@@ -41,7 +38,7 @@ Remove registrations made by mistake, without losing the history of pets that we
 - [ ] AC-4 [auto: TEST-261215-4mbf] The function of `appointments` lists each pet with appointments once, whatever their status.
 - [ ] AC-5 [manual] The screen confirms and explains. Verify: cancel a removal, confirm another, and try to remove an owner whose pet has an appointment.
 - [ ] AC-6 [regression] All TESTs of the modules in `modules:` pass.
-- [ ] AC-7 [doc] Rules, contracts and TESTs registered in the affected modules; `updated:` and changelog updated.
+- [ ] AC-7 [doc] In the affected modules, TESTs registered and *planned* marks of this task removed; `updated:` and changelog updated.
 
 ## Plan
 > M: optional. L: the agent fills it in and **stops** until a person sets `plan_approved:`.

@@ -24,11 +24,7 @@ Book a pet for one or more services at a free time. With this task, the app does
 ## Scope
 - Includes: creating appointments and the *New appointment* screen
 - Excludes: the list of the day (Task-261215-petr); cancelling and other status changes (Task-261215-1pbk)
-- Changes rules:
-  - `appointments#FR-05`: none → an appointment needs an existing pet, at least one service, and a date and time that are available at the moment it is confirmed.
-  - `appointments#FR-06`: none → the appointment keeps the price and the duration of the moment it was booked, even if the catalog or the pet's size changes later.
-  - `appointments#FR-07`: none → a new appointment starts as `scheduled`.
-  - `ui#FR-06`: none → the *New appointment* screen shows the total price, the duration and only the available times for the chosen pet, services and date.
+- Changes rules: none; implements `appointments#FR-05`, `appointments#FR-06`, `appointments#FR-07`, `ui#FR-06`, which the modules describe as *planned*
 - New dependencies: none
 
 ## Acceptance criteria
@@ -40,7 +36,7 @@ Book a pet for one or more services at a free time. With this task, the app does
 - [ ] AC-4 [manual] A booked time is no longer offered. Verify: book a pet, start another booking for the same date and check that the times that overlap are missing.
 - [ ] AC-5 [manual] With no pet registered, the screen says so and points to *Customers*. Verify: open the screen with no data.
 - [ ] AC-6 [regression] All TESTs of the modules in `modules:` pass.
-- [ ] AC-7 [doc] Rules and TESTs registered in the affected modules; `updated:` and changelog updated; SP-261215-say7 incorporated.
+- [ ] AC-7 [doc] In the affected modules, TESTs registered and *planned* marks of this task removed; `updated:` and changelog updated; SP-261215-say7 incorporated.
 
 ## Plan
 > M: optional. L: the agent fills it in and **stops** until a person sets `plan_approved:`.

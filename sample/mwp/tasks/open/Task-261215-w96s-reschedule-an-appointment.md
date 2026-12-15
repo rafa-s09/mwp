@@ -24,10 +24,7 @@ Move an appointment to another date or time without cancelling it and typing eve
 ## Scope
 - Includes: changing the date and the time, from the agenda
 - Excludes: changing the pet or the services; for that, cancel and book again
-- Changes rules:
-  - `appointments#FR-12`: none → only a `scheduled` appointment can be moved, and only to an available time; its own current time does not count as busy.
-  - `appointments#FR-13`: none → a moved appointment keeps its services, price and duration.
-  - `ui#FR-09`: none → *Reschedule* in the agenda shows only the available times, and is offered only for `scheduled` appointments.
+- Changes rules: none; implements `appointments#FR-12`, `appointments#FR-13`, `ui#FR-09`, which the modules describe as *planned*
 - New dependencies: none
 
 ## Acceptance criteria
@@ -38,7 +35,7 @@ Move an appointment to another date or time without cancelling it and typing eve
 - [ ] AC-3 [auto: TEST-261215-5kjr] After the move, only the date and the start are different.
 - [ ] AC-4 [manual] The agenda follows the move. Verify: move an appointment to another day, and check that it left the first day and appears in the second.
 - [ ] AC-5 [regression] All TESTs of the modules in `modules:` pass.
-- [ ] AC-6 [doc] Rules and TESTs registered in the affected modules; `updated:` and changelog updated.
+- [ ] AC-6 [doc] In the affected modules, TESTs registered and *planned* marks of this task removed; `updated:` and changelog updated.
 
 ## Plan
 > M: optional. L: the agent fills it in and **stops** until a person sets `plan_approved:`.

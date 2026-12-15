@@ -45,7 +45,7 @@ Prices are in cents and durations in minutes.
 | `large` | bath, haircut, nail_trim | 18500 | 1650 | 16850 | 165 min |
 
 ## Related rules and tests
-- `services#FR-01` to `services#FR-04`, created by Task-261215-c5kv
+- `services#FR-01` to `services#FR-04`, implemented by Task-261215-c5kv
 
 ## Open questions
 - none

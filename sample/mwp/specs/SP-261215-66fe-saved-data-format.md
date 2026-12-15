@@ -43,8 +43,8 @@ Example with no data:
 | Error `unknown_version` | `version` is a number other than `1` |
 
 ## Related rules and tests
-- `storage#FR-01` to `storage#FR-04`, created by Task-261215-bg1t
-- `storage#FR-05` and `storage#FR-06`, created by Task-261215-e85c
+- `storage#FR-01` to `storage#FR-04`, implemented by Task-261215-bg1t
+- `storage#FR-05` and `storage#FR-06`, implemented by Task-261215-e85c
 
 ## Open questions
 - none

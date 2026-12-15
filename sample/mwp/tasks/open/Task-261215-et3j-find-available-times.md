@@ -24,11 +24,7 @@ Find the times a new appointment can start on a date. This is the heart of the s
 ## Scope
 - Includes: the opening hours and the function described in SP-261215-hdvf
 - Excludes: the appointments themselves; the function receives the busy periods as a list
-- Changes rules:
-  - `appointments#FR-01`: none → appointments happen only during the opening hours, and must end by the closing time.
-  - `appointments#FR-02`: none → appointments start every 30 minutes, from the opening time.
-  - `appointments#FR-03`: none → the shop serves one pet at a time; one appointment may start at the exact time another ends.
-  - `appointments#FR-04`: none → a time that is not later than now is not available.
+- Changes rules: none; implements `appointments#FR-01`, `appointments#FR-02`, `appointments#FR-03`, `appointments#FR-04`, which the modules describe as *planned*
 - New dependencies: none
 
 ## Acceptance criteria
@@ -38,7 +34,7 @@ Find the times a new appointment can start on a date. This is the heart of the s
 - [ ] AC-2 [auto: TEST-261215-xbpn] The Tuesday with a busy period gives the 12 times of the SPEC's example, including the one that starts when the busy period ends.
 - [ ] AC-3 [auto: TEST-261215-dtb1] With the current time at 16:00, the same day offers only 16:30 and 17:00 for 45 minutes, and the day before offers nothing.
 - [ ] AC-4 [regression] All TESTs of the modules in `modules:` pass.
-- [ ] AC-5 [doc] Rules and TESTs registered in the affected modules; `updated:` and changelog updated.
+- [ ] AC-5 [doc] In the affected modules, TESTs registered and *planned* marks of this task removed; `updated:` and changelog updated.
 
 ## Plan
 > M: optional. L: the agent fills it in and **stops** until a person sets `plan_approved:`.

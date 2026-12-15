@@ -56,12 +56,13 @@ After task 6, the app already books appointments. Tasks that do not need each ot
 | The whole project in one page | [`mwp/PROJECT.md`](mwp/PROJECT.md) |
 | The rules the agent follows | [`mwp/constitution.md`](mwp/constitution.md) |
 | How the system is divided | [`mwp/map.md`](mwp/map.md) |
+| The rules of one part of the system | [`appointments`](mwp/modules/appointments.md) |
 | Exact values that last, in a durable SPEC | [`SP-261215-hdvf`](mwp/specs/SP-261215-hdvf-opening-hours-and-available-times.md) |
 | Details for one task, in a transient SPEC | [`SP-261215-say7`](mwp/specs/SP-261215-say7-appointment-fields.md) |
 | A decision and its reasons | [`ADR-261215-hh6d`](mwp/decisions/ADR-261215-hh6d-local-dates-and-money-in-cents.md) |
 | A task that changes an existing rule | [`Task-261215-e8ky`](mwp/tasks/open/Task-261215-e8ky-accept-rabbits.md) |
 | A task whose plan needs approval | [`Task-261215-eamd`](mwp/tasks/open/Task-261215-eamd-remove-owners-and-pets.md) |
 
-The modules say "None implemented yet" because a module describes the system **as it is today**. The agreed rules are in the tasks, and each one enters its module when its task is done.
+A module describes the system **as it is today**, and there is no code yet. So each rule in the modules has a *planned* mark with the task that implements it. The task removes the mark when the rule is in the code.
 
 `mwp lint` starts with warnings about code paths that do not exist yet. They disappear as the tasks create the code.

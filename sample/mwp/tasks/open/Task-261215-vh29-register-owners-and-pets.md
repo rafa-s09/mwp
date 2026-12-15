@@ -24,15 +24,7 @@ Register owners and their pets, so the shop can book for them. It is the first s
 ## Scope
 - Includes: adding and editing owners and pets; loading the data when the app opens; saving after each change
 - Excludes: removing owners and pets (Task-261215-eamd)
-- Changes rules:
-  - `customers#FR-01`: none → an owner has a name and a phone with 8 to 15 digits; spaces and symbols typed in the phone are ignored.
-  - `customers#FR-02`: none → two owners cannot have the same phone.
-  - `customers#FR-03`: none → a pet belongs to one existing owner and has a name, a species (dog or cat) and a size (small, medium or large).
-  - `customers#FR-04`: none → a pet can have notes of up to 500 characters.
-  - `ui#FR-03`: none → the *Customers* screen lists the owners by name with their pets, and adds and edits both.
-  - `ui#FR-04`: none → the app loads the data when it opens and saves it after each change; if saving fails, it tells the person.
-  - `ui#FR-05`: none → if the saved data cannot be loaded, the app shows a message, blocks changes and never saves over it.
-  - `ui#NFR-01`: none → every field has a visible label, and every action can be done with the keyboard alone.
+- Changes rules: none; implements `customers#FR-01`, `customers#FR-02`, `customers#FR-03`, `customers#FR-04`, `ui#FR-03`, `ui#FR-04`, `ui#FR-05`, `ui#NFR-01`, which the modules describe as *planned*
 - New dependencies: none
 
 ## Acceptance criteria
@@ -45,7 +37,7 @@ Register owners and their pets, so the shop can book for them. It is the first s
 - [ ] AC-5 [manual] The data survives a restart. Verify: using only the keyboard, add an owner and a pet, reload the page and check that both are there.
 - [ ] AC-6 [manual] Broken data is kept. Verify: in the browser's developer tools, change the `pet-grooming` entry to `broken` and reload; the message appears, changes are blocked and the entry is still `broken`. Delete the entry to go back to normal.
 - [ ] AC-7 [regression] All TESTs of the modules in `modules:` pass.
-- [ ] AC-8 [doc] Rules and TESTs registered in the affected modules; `updated:` and changelog updated; SP-261215-s26p incorporated.
+- [ ] AC-8 [doc] In the affected modules, TESTs registered and *planned* marks of this task removed; `updated:` and changelog updated; SP-261215-s26p incorporated.
 
 ## Plan
 > M: optional. L: the agent fills it in and **stops** until a person sets `plan_approved:`.

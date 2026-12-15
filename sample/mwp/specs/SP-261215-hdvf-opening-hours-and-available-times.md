@@ -41,7 +41,7 @@ Input: the date, the duration in minutes, the busy periods of that date (`start`
 | 2026-12-20 (Sunday) | 30 | none | 2026-12-14 12:00 | empty |
 
 ## Related rules and tests
-- `appointments#FR-01` to `appointments#FR-04`, created by Task-261215-et3j
+- `appointments#FR-01` to `appointments#FR-04`, implemented by Task-261215-et3j
 
 ## Open questions
 - none

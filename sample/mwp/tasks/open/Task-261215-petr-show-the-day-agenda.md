@@ -24,9 +24,7 @@ Show the appointments of one day, so the front desk knows who comes next and how
 ## Scope
 - Includes: the *Agenda* screen, with the previous day, the next day and today
 - Excludes: week and month views; buttons to change the status (Task-261215-1pbk)
-- Changes rules:
-  - `appointments#FR-08`: none → the agenda of a date lists all its appointments by start time; the expected total adds their prices, except the `cancelled` and `no_show` ones.
-  - `ui#FR-07`: none → the app opens on the *Agenda* of today; each appointment shows the time, the pet and its notes, the owner and phone, the services, the price and the status.
+- Changes rules: none; implements `appointments#FR-08`, `ui#FR-07`, which the modules describe as *planned*
 - New dependencies: none
 
 ## Acceptance criteria
@@ -37,7 +35,7 @@ Show the appointments of one day, so the front desk knows who comes next and how
 - [ ] AC-3 [manual] The agenda shows all the information. Verify: book two appointments on the next open day, go to that day and check each item of `ui#FR-07` and the total.
 - [ ] AC-4 [manual] An empty day says that there are no appointments. Verify: go to a Sunday.
 - [ ] AC-5 [regression] All TESTs of the modules in `modules:` pass.
-- [ ] AC-6 [doc] Rules and TESTs registered in the affected modules; `updated:` and changelog updated.
+- [ ] AC-6 [doc] In the affected modules, TESTs registered and *planned* marks of this task removed; `updated:` and changelog updated.
 
 ## Plan
 > M: optional. L: the agent fills it in and **stops** until a person sets `plan_approved:`.

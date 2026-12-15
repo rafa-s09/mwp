@@ -12,7 +12,7 @@ decisions: [ADR-261215-5gpq]
 # Task-261215-hbw4 — Create the project
 
 ## Goal
-Create the empty React app, so the next tasks have where to work. `ui#FR-01`: none → every screen shows a header with the logo and the name "Bubbles & Paws".
+Create the empty React app, so the next tasks have where to work. Implements `ui#FR-01`.
 
 - Use Vite with React and TypeScript, plus Vitest and ESLint.
 - This folder already has files. Keep `AGENTS.md`, `README.md`, `mwp/`, `.agents/` and `.claude/` as they are: Vite's own README and example screens are not needed.
@@ -22,7 +22,7 @@ Create the empty React app, so the next tasks have where to work. `ui#FR-01`: no
 ## Acceptance criteria
 - [ ] AC-1 [manual] The app opens with the logo and the name. Verify: run the command under *Run* in `mwp/PROJECT.md`, open the address it prints and look at the header.
 - [ ] AC-2 [manual] The build, lint and test commands finish without errors, even with no test yet. Verify: run the three commands.
-- [ ] AC-3 [doc] *How to run* in `mwp/PROJECT.md` has the real commands, and the `ui` module has `FR-01` and its changelog updated.
+- [ ] AC-3 [doc] *How to run* in `mwp/PROJECT.md` has the real commands, and the `ui` module has its changelog updated and no *planned* mark on `FR-01`.
 
 ## Closure
 - **Done:**

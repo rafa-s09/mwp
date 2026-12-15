@@ -24,10 +24,7 @@ The data lives in one browser, and clearing it erases everything. Let the person
 ## Scope
 - Includes: the *Backup* screen, with *Export* and *Restore*
 - Excludes: automatic backups; joining a backup with the current data
-- Changes rules:
-  - `storage#FR-05`: none → the backup file has the name and the content defined in SP-261215-66fe.
-  - `storage#FR-06`: none → restoring replaces all the data; a file that is invalid or has an unknown version is refused and changes nothing.
-  - `ui#FR-11`: none → before restoring, the app shows how many owners, pets and appointments the file has and asks for confirmation.
+- Changes rules: none; implements `storage#FR-05`, `storage#FR-06`, `ui#FR-11`, which the modules describe as *planned*
 - New dependencies: none
 
 ## Acceptance criteria
@@ -38,7 +35,7 @@ The data lives in one browser, and clearing it erases everything. Let the person
 - [ ] AC-3 [manual] The whole cycle works. Verify: export, add an owner, restore the file, check the numbers shown, confirm, and check that the new owner is gone.
 - [ ] AC-4 [manual] *Restore* also works when the saved data cannot be loaded. Verify: change the `pet-grooming` entry to `broken`, reload and restore the file.
 - [ ] AC-5 [regression] All TESTs of the modules in `modules:` pass.
-- [ ] AC-6 [doc] Rules and TESTs registered in the affected modules; `updated:` and changelog updated.
+- [ ] AC-6 [doc] In the affected modules, TESTs registered and *planned* marks of this task removed; `updated:` and changelog updated.
 
 ## Plan
 > M: optional. L: the agent fills it in and **stops** until a person sets `plan_approved:`.

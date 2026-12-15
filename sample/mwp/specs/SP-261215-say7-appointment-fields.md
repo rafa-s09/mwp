@@ -38,7 +38,7 @@ The fields of an appointment and its possible statuses. The status changes belon
 | `no_show` | The pet did not come |
 
 ## Related rules and tests
-- `appointments#FR-05` to `appointments#FR-07`, created by Task-261215-79he
+- `appointments#FR-05` to `appointments#FR-07`, implemented by Task-261215-79he
 
 ## Open questions
 - none

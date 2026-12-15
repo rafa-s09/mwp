@@ -24,12 +24,7 @@ Give the front desk a price table, and give the other modules one place to calcu
 ## Scope
 - Includes: the catalog and the calculation of SP-261215-1kqy; the *Services* screen; the menu in the header
 - Excludes: changing prices on the screen
-- Changes rules:
-  - `services#FR-01`: none → the shop offers bath, haircut and nail trim.
-  - `services#FR-02`: none → the price and the duration of each service depend on the pet's size.
-  - `services#FR-03`: none → the total of a booking adds the price and the duration of one or more different services; an empty or repeated choice is refused.
-  - `services#FR-04`: none → bath and haircut together have a 10% discount on these two services.
-  - `ui#FR-02`: none → the *Services* screen shows the price and the duration of each service for each size.
+- Changes rules: none; implements `services#FR-01`, `services#FR-02`, `services#FR-03`, `services#FR-04`, `ui#FR-02`, which the modules describe as *planned*
 - New dependencies: none
 
 ## Acceptance criteria
@@ -40,7 +35,7 @@ Give the front desk a price table, and give the other modules one place to calcu
 - [ ] AC-3 [auto: TEST-261215-bavg] No service, or the same service twice, is refused.
 - [ ] AC-4 [manual] The *Services* screen shows the table. Verify: open it from the menu, and check that a medium bath shows $55.00 and 45 minutes.
 - [ ] AC-5 [regression] All TESTs of the modules in `modules:` pass.
-- [ ] AC-6 [doc] Rules and TESTs registered in the affected modules; `updated:` and changelog updated.
+- [ ] AC-6 [doc] In the affected modules, TESTs registered and *planned* marks of this task removed; `updated:` and changelog updated.
 
 ## Plan
 > M: optional. L: the agent fills it in and **stops** until a person sets `plan_approved:`.

@@ -24,11 +24,7 @@ Keep the data in the browser, so it is still there after a restart. This task ha
 ## Scope
 - Includes: the functions to save and load, in the format of SP-261215-66fe
 - Excludes: the fields inside owners, pets and appointments; the backup file
-- Changes rules:
-  - `storage#FR-01`: none → saving writes all the data as one JSON text, and loading returns the same data.
-  - `storage#FR-02`: none → when nothing was saved yet, loading returns the default data.
-  - `storage#FR-03`: none → when the saved content is invalid or has an unknown version, loading returns the error and leaves the content untouched.
-  - `storage#FR-04`: none → when the browser refuses to save, for lack of space for example, saving returns an error instead of failing in silence.
+- Changes rules: none; implements `storage#FR-01`, `storage#FR-02`, `storage#FR-03`, `storage#FR-04`, which the modules describe as *planned*
 - New dependencies: none. The functions receive the browser's storage as an argument, so the tests use a simple replacement
 
 ## Acceptance criteria
@@ -39,7 +35,7 @@ Keep the data in the browser, so it is still there after a restart. This task ha
 - [ ] AC-3 [auto: TEST-261215-092w] Broken JSON and a missing list return `invalid`, version 2 returns `unknown_version`, and in all three the saved text does not change.
 - [ ] AC-4 [auto: TEST-261215-k761] When the storage throws an error on saving, the function returns an error.
 - [ ] AC-5 [regression] All TESTs of the modules in `modules:` pass.
-- [ ] AC-6 [doc] Rules and TESTs registered in the affected modules; `updated:` and changelog updated.
+- [ ] AC-6 [doc] In the affected modules, TESTs registered and *planned* marks of this task removed; `updated:` and changelog updated.
 
 ## Plan
 > M: optional. L: the agent fills it in and **stops** until a person sets `plan_approved:`.

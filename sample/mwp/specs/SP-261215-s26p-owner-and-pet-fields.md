@@ -11,7 +11,7 @@ updated: "2026-12-15"
 # SP-261215-s26p — Owner and pet fields
 
 ## Scope
-The fields of an owner and of a pet. The rules are in the task, under *Changes rules*.
+The fields of an owner and of a pet. The rules are in the `customers` module.
 
 ## Specification
 > Names, types and values here are exact: implement them as written.
@@ -34,7 +34,7 @@ The fields of an owner and of a pet. The rules are in the task, under *Changes r
 | `notes` | text | no | empty | up to 500 characters | Allergies, behavior and other care |
 
 ## Related rules and tests
-- `customers#FR-01` to `customers#FR-04`, created by Task-261215-vh29
+- `customers#FR-01` to `customers#FR-04`, implemented by Task-261215-vh29
 
 ## Open questions
 - none
