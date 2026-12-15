@@ -385,3 +385,41 @@ fn only_one_of_many_agents_gets_the_module() {
     assert_eq!(started, 1);
     fs::remove_dir_all(dir).unwrap();
 }
+
+#[test]
+fn init_installs_the_skill_where_each_agent_looks() {
+    let (claude, others) = (".claude/skills/mwp/SKILL.md", ".agents/skills/mwp/SKILL.md");
+    for (agents, expected) in [
+        (None, [true, true]),
+        (Some("claude"), [true, false]),
+        (Some("codex,Cursor,copilot,other"), [false, true]),
+        (Some("claude,codex"), [true, true]),
+    ] {
+        let dir = empty_dir("agents");
+        let mut args = vec!["init"];
+        args.extend(agents.iter().flat_map(|agents| ["--agent", agents]));
+        stdout(&mwp(&dir, &args));
+        let installed = [claude, others].map(|file| dir.join(file).exists());
+        assert_eq!(installed, expected, "{agents:?}");
+        fs::remove_dir_all(dir).unwrap();
+    }
+
+    let dir = empty_dir("agents");
+    assert!(!mwp(&dir, &["init", "--agent", "unknown"]).status.success());
+    fs::create_dir_all(dir.join(".claude/skills/mwp")).unwrap();
+    fs::write(dir.join(claude), "mine").unwrap();
+    fs::write(dir.join("CLAUDE.md"), "# Rules").unwrap();
+    fs::write(dir.join("GEMINI.md"), "@./AGENTS.md").unwrap();
+    let text = stdout(&mwp(&dir, &["init"]));
+    assert_eq!(fs::read_to_string(dir.join(claude)).unwrap(), "mine");
+    assert!(
+        text.contains("- CLAUDE.md may keep") && !text.contains("- GEMINI.md"),
+        "{text}"
+    );
+    let skill = fs::read_to_string(dir.join(others)).unwrap();
+    assert!(
+        skill.contains("{{placeholder}}"),
+        "skills are copied as they are"
+    );
+    fs::remove_dir_all(dir).unwrap();
+}

@@ -1,22 +1,29 @@
-//! Copies the repository's `templates/` next to the built executable, where `mwp init` reads it.
+//! Copies the repository's templates and skills next to the built executable, where `mwp init`
+//! reads them.
 
 use std::path::{Path, PathBuf};
 use std::{env, fs, io};
 
 fn main() {
-    let source = Path::new(&env::var("CARGO_MANIFEST_DIR").unwrap()).join("../../../templates");
-    println!("cargo:rerun-if-changed={}", source.display());
     println!("cargo:rerun-if-changed=build.rs");
-
+    let manifest_dir = env::var("CARGO_MANIFEST_DIR").unwrap();
     // OUT_DIR is <target>/<profile>/build/mwp-<hash>/out; the executable goes in <target>/<profile>.
     let out = PathBuf::from(env::var("OUT_DIR").unwrap());
-    let target = out.ancestors().nth(3).unwrap().join("templates");
+    let executable_dir = out.ancestors().nth(3).unwrap();
 
-    // Start clean, so files deleted from the template do not survive in the copy.
-    if target.exists() {
-        fs::remove_dir_all(&target).expect("cannot clean the old templates copy");
+    for (from, to) in [
+        ("../../../templates", "templates"),
+        ("../../skill", "skills"),
+    ] {
+        let source = Path::new(&manifest_dir).join(from);
+        let target = executable_dir.join(to);
+        println!("cargo:rerun-if-changed={}", source.display());
+        // Start clean, so files deleted from the source do not survive in the copy.
+        if target.exists() {
+            fs::remove_dir_all(&target).unwrap_or_else(|e| panic!("cannot clean {to}/: {e}"));
+        }
+        copy_dir(&source, &target).unwrap_or_else(|e| panic!("cannot copy {to}/: {e}"));
     }
-    copy_dir(&source, &target).expect("cannot copy templates/ next to the executable");
 }
 
 fn copy_dir(from: &Path, to: &Path) -> io::Result<()> {
