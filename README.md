@@ -47,6 +47,7 @@ The goal is not to replace existing development tools or introduce another proje
 ## Documentation
 
 - [Client guide](assets/docs/client-guide.md): how to install the CLI, its commands and how to use the agent skills.
+- [Sample project](sample/README.md): a pet grooming scheduler, fully documented with MWP and ready to build task by task.
 
 ## License
 

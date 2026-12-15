@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Bubbles &amp; Paws">
+  <circle cx="32" cy="32" r="30" fill="#0f766e"/>
+  <g fill="#fff">
+    <ellipse cx="18" cy="30" rx="4.5" ry="6"/>
+    <ellipse cx="27" cy="21" rx="4.5" ry="6.5"/>
+    <ellipse cx="38" cy="21" rx="4.5" ry="6.5"/>
+    <ellipse cx="47" cy="30" rx="4.5" ry="6"/>
+    <path d="M32.500 31c-7 0-13 7-13 12.500 0 4 3 5.500 6 5.500s4.500-1.500 7-1.500 4 1.500 7 1.500 6-1.500 6-5.500C45.500 38 39.500 31 32.500 31z"/>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+{
+  "format": "mwp",
+  "format_version": "2.0",
+  "project": "Pet Grooming Scheduler",
+  "created": "2026-12-15",
+  "repository": "",
+  "description": "Schedule for a small pet grooming shop: owners, pets, services, free times and the agenda of the day."
+}
