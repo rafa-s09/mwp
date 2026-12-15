@@ -1,5 +1,5 @@
 //! Copies the repository's templates and skills next to the built executable, where `mwp init`
-//! reads them.
+//! reads them, and gives the Windows executable its icon.
 
 use std::path::{Path, PathBuf};
 use std::{env, fs, io};
@@ -24,6 +24,18 @@ fn main() {
         }
         copy_dir(&source, &target).unwrap_or_else(|e| panic!("cannot copy {to}/: {e}"));
     }
+
+    #[cfg(windows)]
+    set_icon(&Path::new(&manifest_dir).join("../../../assets/icone/icon.ico"));
+}
+
+#[cfg(windows)]
+fn set_icon(icon: &Path) {
+    println!("cargo:rerun-if-changed={}", icon.display());
+    winresource::WindowsResource::new()
+        .set_icon(icon.to_str().expect("the icon's path must be UTF-8"))
+        .compile()
+        .unwrap_or_else(|e| panic!("cannot add the icon: {e}"));
 }
 
 fn copy_dir(from: &Path, to: &Path) -> io::Result<()> {

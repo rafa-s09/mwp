@@ -44,6 +44,10 @@ MWP is built around a simple idea:
 The goal is not to replace existing development tools or introduce another project management platform. It is to establish a reliable foundation for AI-assisted software development.
 
 
+## Documentation
+
+- [Client guide](assets/docs/client-guide.md): how to install the CLI, its commands and how to use the agent skills.
+
 ## License
 
 [Apache 2.0](LICENSE)
