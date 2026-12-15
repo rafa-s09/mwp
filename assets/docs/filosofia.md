@@ -37,7 +37,7 @@ Estruturar  →  Delegar  →  Executar  →  Revisar
 
 A revisão alimenta a próxima rodada de estruturação: um módulo que se mostrou incompleto, uma regra que estava errada, uma decisão que precisa ser revista. Então o ciclo se repete.
 
-O CLI apoia todas as etapas, mas não é dono de nenhuma: `task new` e `context` ajudam na delegação, `next` e `remap` ajudam na execução, `lint` ajuda na revisão. Ele verifica o que não exige julgamento, para que as pessoas só gastem julgamento onde ele é necessário.
+O CLI apoia todas as etapas, mas não é dono de nenhuma: `task new` e `context` ajudam na delegação, `next` e `map` ajudam na execução, `lint` ajuda na revisão. Ele verifica o que não exige julgamento, para que as pessoas só gastem julgamento onde ele é necessário.
 
 ## Quem faz o quê
 

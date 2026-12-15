@@ -1,6 +1,6 @@
 # The MWP philosophy
 
-**English** · [Português (Brasil)](philosophy.pt-BR.md)
+**English** · [Português (Brasil)](filosofia.md)
 
 MWP is not a safety net that prevents mistakes. It is a **production line**: a way of working that keeps a system healthy over a long life, with humans and agents each doing the part they do best.
 
@@ -37,7 +37,7 @@ Structure  →  Delegate  →  Execute  →  Review
 
 The review feeds the next round of structure: a module that turned out incomplete, a rule that was wrong, a decision that needs revisiting. Then the cycle repeats.
 
-The CLI supports every stage but owns none: `task new` and `context` help delegation, `next` and `remap` help execution, `lint` helps review. It checks what needs no judgment, so people only spend judgment where it is needed.
+The CLI supports every stage but owns none: `task new` and `context` help delegation, `next` and `map` help execution, `lint` helps review. It checks what needs no judgment, so people only spend judgment where it is needed.
 
 ## Who does what
 
