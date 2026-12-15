@@ -7,7 +7,7 @@ size: M                 # M | L | XL; for XS and S use the short template
 plan_approved:          # L and XL only: name and date, written by a person, never by an agent
 created: "{{YYYY-MM-DD}}"
 depends_on: []          # tasks that must be done before this one starts
-modules: []             # modules the task may write; locked while it is in_progress
+modules: []             # modules the task may write; locked while it is in_progress or review
 reads: []               # extra modules to read, not write
 specs: []
 decisions: []           # ADRs that apply

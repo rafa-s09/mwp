@@ -2,8 +2,7 @@
   "format": "mwp",
   "format_version": "2.0",
   "project": "{{Project name}}",
-  "profile": "standard",
   "created": "{{YYYY-MM-DD}}",
-  "repository": "https://github.com/rafa-s09/mwp",
+  "repository": "{{Repository URL, or empty if there is none}}",
   "description": "{{One sentence about the project}}"
 }

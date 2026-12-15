@@ -32,7 +32,7 @@ Estruturar  →  Delegar  →  Executar  →  Revisar
 |---|---|---|---|
 | **Estruturar** | Mantenedores | Definem módulos, regras, testes e decisões, e os mantêm verdadeiros | Módulos, ADRs, constituição |
 | **Delegar** | Quem escreve a task | Transforma uma necessidade em uma task pequena, com manifesto claro e critérios verificáveis | Uma task em `tasks/open/` |
-| **Executar** | Agente | Carrega só o manifesto, testa primeiro, implementa, atualiza os módulos, conclui com evidência | Código, testes, módulos atualizados, closure |
+| **Executar** | Agente | Carrega só o manifesto, testa primeiro (opcional em XS e S), implementa, atualiza os módulos, conclui com evidência | Código, testes, módulos atualizados, closure |
 | **Revisar** | Quem revisa | Confere a evidência, os critérios manuais e as mudanças nos módulos; aceita ou abre uma nova task | Uma task concluída ou uma task de continuação |
 
 A revisão alimenta a próxima rodada de estruturação: um módulo que se mostrou incompleto, uma regra que estava errada, uma decisão que precisa ser revista. Então o ciclo se repete.
@@ -45,7 +45,7 @@ O CLI apoia todas as etapas, mas não é dono de nenhuma: `task new` e `context`
 |---|---|---|
 | **Mantenedores** (uma ou duas pessoas de engenharia que conhecem as regras de negócio) | A verdade dos módulos, aceitar ADRs, a constituição, auditar os módulos contra o código | Deixar um módulo se desatualizar porque "o código é a documentação" |
 | **Quem escreve a task** (muitas vezes um mantenedor) | Objetivo, escopo, o manifesto (`modules:`, `reads:`), critérios que dizem como são verificados, o tamanho | Escrever critérios vagos ou deixar o manifesto vazio |
-| **Agente** | Executar a task dentro do manifesto, escrever os testes primeiro, atualizar os módulos, concluir com evidência, propor ADRs, parar em conflitos | Mudar um teste existente para fazê-lo passar, editar uma task concluída, aceitar um ADR, resolver um conflito em silêncio |
+| **Agente** | Executar a task dentro do manifesto, escrever os testes primeiro (opcional em XS e S), atualizar os módulos, concluir com evidência, propor ADRs, parar em conflitos | Mudar um teste existente para fazê-lo passar, editar uma task concluída, aceitar um ADR, resolver um conflito em silêncio |
 | **Quem revisa** (uma pessoa) | Conferir a closure e os critérios manuais, aprovar planos de tamanho L | Aprovar uma closure sem evidência |
 | **CLI** | IDs, o mapa, referências, closures, testes registrados | Julgar se uma regra ou um critério está certo |
 
@@ -98,6 +98,6 @@ Um protótipo, um script descartável ou um projeto que vai durar poucas semanas
 
 1. **Estruture** com cuidado, com poucos donos que conhecem o negócio.
 2. **Delegue** tasks pequenas, com manifestos claros e critérios verificáveis.
-3. **Execute** dentro do manifesto, com testes primeiro e evidência no final.
+3. **Execute** dentro do manifesto, com testes primeiro quando o tamanho pede e evidência no final.
 4. **Revise** a evidência, e transforme cada problema em uma nova task.
 5. **Repita.** Mantenha os módulos verdadeiros, e a linha se sustenta.

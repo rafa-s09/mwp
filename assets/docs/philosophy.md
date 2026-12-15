@@ -32,7 +32,7 @@ Structure  →  Delegate  →  Execute  →  Review
 |---|---|---|---|
 | **Structure** | Maintainers | Define modules, rules, tests and decisions; keep them true | Modules, ADRs, constitution |
 | **Delegate** | Task author | Turn a need into a small task with a clear manifest and verifiable criteria | A task in `tasks/open/` |
-| **Execute** | Agent | Load only the manifest, test first, implement, update the modules, close with evidence | Code, tests, updated modules, closure |
+| **Execute** | Agent | Load only the manifest, test first (optional for XS and S), implement, update the modules, close with evidence | Code, tests, updated modules, closure |
 | **Review** | Reviewer | Check the evidence, the manual criteria and the module changes; accept or open a new task | A done task, or a follow-up task |
 
 The review feeds the next round of structure: a module that turned out incomplete, a rule that was wrong, a decision that needs revisiting. Then the cycle repeats.
@@ -45,7 +45,7 @@ The CLI supports every stage but owns none: `task new` and `context` help delega
 |---|---|---|
 | **Maintainers** (one or two engineers who know the business rules) | The truth of the modules, accepting ADRs, the constitution, auditing modules against the code | Let a module drift because "the code is the documentation" |
 | **Task author** (often a maintainer) | Goal, scope, the manifest (`modules:`, `reads:`), criteria that say how they are verified, the size | Write vague criteria or leave the manifest empty |
-| **Agent** | Executing the task inside its manifest, writing tests first, updating modules, closing with evidence, proposing ADRs, stopping on conflicts | Change an existing test to make it pass, edit a done task, accept an ADR, resolve a conflict silently |
+| **Agent** | Executing the task inside its manifest, writing tests first (optional for XS and S), updating modules, closing with evidence, proposing ADRs, stopping on conflicts | Change an existing test to make it pass, edit a done task, accept an ADR, resolve a conflict silently |
 | **Reviewer** (a person) | Checking the closure and the manual criteria, approving plans for size L | Approve a closure without evidence |
 | **CLI** | IDs, the map, references, closures, registered tests | Judge whether a rule or a criterion is right |
 
@@ -98,6 +98,6 @@ A prototype, a throwaway script or a project that will live for a few weeks does
 
 1. **Structure** carefully, with few owners who know the business.
 2. **Delegate** small tasks with clear manifests and verifiable criteria.
-3. **Execute** inside the manifest, with tests first and evidence at the end.
+3. **Execute** inside the manifest, with tests first when the size calls for them and evidence at the end.
 4. **Review** the evidence, and turn every problem into a new task.
 5. **Repeat.** Keep the modules true, and the line holds.

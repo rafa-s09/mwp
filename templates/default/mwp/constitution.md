@@ -10,7 +10,7 @@ updated: "{{YYYY-MM-DD}}"
 ## 1. Reading protocol
 1. Read this constitution, `PROJECT.md` and the current task.
 2. Read only the modules in the task's `modules:` and `reads:`, the SPECs in `specs:` and the ADRs in `decisions:`.
-3. Read a module's durable SPECs or ADRs only if the task touches what they cover. Read `glossary.md` when a domain term is unclear or you are about to name a domain concept.
+3. Read a module's durable SPECs or ADRs only if the task touches what they cover. An accepted ADR applies even when the task does not cite it: search the front matter in `decisions/` (or run `mwp context`) for accepted ADRs that list a module of the task or have `modules: []` (project-wide). Read `glossary.md` when a domain term is unclear or you are about to name a domain concept.
 4. Use `map.md` only to find a module not listed in the task.
 5. Resources (icons, images, design files, documents) live in `content/`. Open a resource only when the task cites it or needs it; list the folder to find one, never load it all.
 6. Never read the whole `modules/` folder, `tasks/done/` (except tasks in `refs:`), SPECs that are `incorporated` or `archived`, or ADRs that are `rejected`, `superseded` or `deprecated`, unless the task cites them.
@@ -36,7 +36,8 @@ Where things live, inside `mwp/`:
 
 ## 3. Not allowed
 - Adding a dependency without recording and justifying it in the task.
-- Writing modules not listed in `modules:`.
+- Writing modules not listed in `modules:`. This covers the module document and the files under its `code:` and `tests:`.
+- Editing `constitution.md`, unless the task asks for it.
 - Editing a task in `tasks/done/`.
 - Working on a task another agent holds, or writing a module locked by another task (`mwp locks`).
 - Editing the body of an accepted ADR, except `## Amendments` entries for factual corrections.
@@ -60,22 +61,23 @@ Where things live, inside `mwp/`:
 - One commit per logical step; the last commit includes the module updates.
 
 ## 6. Tests
-- Domain rules, contracts, bug fixes and measurable NFRs require a TEST.
+- Sizes XS and S: new TESTs are optional. The existing ones must still pass.
+- Size M and up: domain rules, contracts, bug fixes and measurable NFRs require a TEST. A bug fix adds one that reproduces the bug.
 - The test name in code starts with its ID: `TEST-261215-p4x9: ...`.
 - Size M and up: write the test first, confirm it fails, then implement.
 - Rule of 3: if a test or criterion still fails after 3 fix attempts, **stop**. Report what you tried and your hypothesis, and wait for a person to decide whether to go on or take another route. Rerunning the regression suite does not count.
 - Every new TEST is registered in the module's `## Tests` table (ID, covered rule, scenario, file).
-- A bug fix always adds a TEST that reproduces the bug.
 
 ## 7. SPECs and ADRs
 - A durable SPEC extends its module and follows the same truth rules as the module.
 - A transient SPEC: at closure, move durable parts into the module and set the SPEC to `incorporated` or `archived`.
 - A decision the task needs is written as a `proposed` ADR. Only a person sets it to `accepted`.
-- Replacing a decision: the new ADR lists the old one in `supersedes:`; the old one gets `status: superseded` and `superseded_by:`, in the same task.
+- Replacing a decision: the new ADR lists the old one in `supersedes:`; the old one stays `accepted` until a person accepts the new one, and only then gets `status: superseded` and `superseded_by:`.
 
 ## 8. Definition of done
 **Status.** `open` → `in_progress` → `done`. Exceptions: `blocked` (write the reason in the task), `review`, `replanned`.
 Set `in_progress` when you start: it means the task is held and every module in its `modules:` is locked for other tasks.
+A task in `review` keeps its modules locked until a person answers. A `blocked` task releases them.
 Do not start a task while one in its `depends_on:` is not `done`.
 
 The agent closes the task. It moves to `tasks/done/` only when:
@@ -89,7 +91,7 @@ The agent closes the task. It moves to `tasks/done/` only when:
 
 If a `[manual]` criterion could not be verified: set `status: review`, keep the file in `tasks/open/`, list what is missing and stop. A person verifies it and either sends the task back or lets the agent close it.
 
-**Review.** A person checks the closure of every closed task: the evidence, the manual criteria and the module changes. A closed task is never reopened: each problem found becomes a new task that cites it in `refs:`.
+**Review.** A person checks the closure of every closed task: the evidence, the manual criteria and the module changes. A closed task is never reopened: each problem found becomes a new task that cites it in `refs:`. The person's approval of the merge is the record of the review.
 
 **Replanning.** When the plan cannot reach the goal and a person agrees to replan: mark each criterion not met `- [-] AC-N ... — failed: <reason>`, fill `## Closure` with `**Replanning:**` (why the plan failed and the new tasks), and close with `mwp task close <task ID> --replanned` (`status: replanned`, moved to `tasks/done/`). The new tasks cite it in `refs:`.
 
@@ -106,7 +108,7 @@ If a `[manual]` criterion could not be verified: set `status: review`, keep the 
 - Code contradicts the module: **stop**, describe the divergence and ask which one is right.
 - An existing TEST fails and seems to contradict the task: **stop** and ask.
 - Content the task needs cannot be found (a file, a resource in `mwp/content/`, a document it cites): **stop** and say what is missing. Never invent or download a replacement.
-- A link or reference is broken (a path, a URL, an ID that `mwp context` reports as `MISSING`): **stop** and ask. A module's `code:` or `tests:` path that the task is about to create is not broken.
+- A link or reference is broken (a path, a URL, an ID that `mwp context` reports as `MISSING`): **stop** and ask. A module's `code:` or `tests:` path, or the ID of a module, SPEC, ADR or TEST, that the task says it will create is not broken.
 - An unexpected error that cannot be worked around inside the task's scope (a command or tool fails, a dependency or permission is missing): **stop**, report the error and what was tried, and release the task with `mwp task block <task ID>`.
 - Never resolve a conflict silently.
 
@@ -120,8 +122,8 @@ Only a person sets `plan_approved:`; an agent never writes it. `mwp task close` 
 
 | Size | When | Rule |
 |---|---|---|
-| XS | A trivial change, like bumping a version | Short template; no test first |
-| S | A few lines, one module | Short template |
+| XS | A trivial change, like bumping a version | Short template; tests optional |
+| S | A few lines, one module | Short template; tests optional |
 | M | A feature in one or two modules | Test first |
 | L | Several modules | Test first; `## Plan` approved by a person (`plan_approved:`) before implementing |
 | XL | Several modules, plus many `[manual]` criteria or a long verification | As L, and the plan goes into a transient SPEC |

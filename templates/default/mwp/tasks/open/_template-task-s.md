@@ -3,7 +3,7 @@ kind: task
 id: "{{Task-YYMMDD-xxxx}}"
 status: open            # open | in_progress | blocked | review | done | replanned
 size: S                 # XS | S
-modules: []             # modules the task may write; locked while it is in_progress
+modules: []             # modules the task may write; locked while it is in_progress or review
 external: []            # company work codes (Jira, ticket...); optional
 # Add any other field of the full template when the task needs it; a missing field counts as empty.
 ---
