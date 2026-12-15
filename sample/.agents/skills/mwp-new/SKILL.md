@@ -51,7 +51,7 @@ Follow one real example from start to finish. Then explore around it:
 
 Go deep only in the first version. Note the rest as later ideas.
 
-Keep the agreed rules in the conversation for now: they become part of the tasks in stage 6.
+Keep the agreed rules in the conversation for now: they go into the modules in stage 4.
 
 ### 4. The modules
 
@@ -60,9 +60,15 @@ Propose the parts of the system, each with one clear responsibility: a table wit
 After the approval, create each module from its template:
 
 - Fill in the front matter, with the `code:` and `tests:` paths planned for it.
-- **A module describes the system as it is today, and nothing exists yet.** So write no rules: under `## Functional rules`, put "None implemented yet." Each rule enters the module with the task that implements it.
-- Keep `## Tests` and `## Changelog`, with the first changelog row as `<date> | — | Module defined`. This is the structuring work of the project's owners, so it needs no task.
-- Delete the other sections, and run `mwp map --write`.
+- Write every rule agreed in stage 3 for the first version, each in one module, **marked as planned**: `- **FR-01** *(planned)* Two owners cannot have the same phone.` Stage 6 adds the task to the mark.
+- A module describes the system as it is today, and nothing exists yet. So add this note below the ones at the top of each module:
+
+  > A rule marked *planned* is agreed, but **is not in the code yet**. That is not a conflict between the code and this module: the task in the mark implements it and removes the mark.
+
+- Fill in *States and transitions* and *Known pitfalls* with what was agreed. If the states are planned, say so above the table. Leave later ideas out.
+- Leave the `## Tests` table empty: each test enters it with the task that creates it.
+- Put `<date> | — | Module defined, with its rules planned` in the changelog. This is the structuring work of the project's owners, so it needs no task.
+- Delete the sections that do not apply, and run `mwp map --write`.
 
 ### 5. The technical choices
 
@@ -81,7 +87,9 @@ Propose a short ordered list, in which each task delivers something the person c
 
 After the approval, create them with `mwp task new` and fill them in as the `mwp` skill explains:
 
-- **Every rule agreed in stage 3 for the first version goes into one task**, in *Changes rules*: `orders#FR-01: none → <the rule>`. Number the rules of each module in sequence across the tasks.
+- **Every planned rule belongs to exactly one task.** Cite it in *Changes rules*, without repeating its text: "none; implements `orders#FR-01`, which the module describes as *planned*". In the short template, say it in the goal.
+- Add the task to the mark in the module: `*(planned: Task-261215-k7m3)*`. Do the same for planned states.
+- The `[doc]` criterion says that the task removes its *planned* marks.
 - Turn the exceptions and limits into acceptance criteria.
 - Use `depends_on:` for the order.
 - Exact details, like the fields of an entity, go in a transient SPEC owned by the task.
@@ -90,13 +98,13 @@ Do not create tasks for the later ideas. List them for the person.
 
 ## Stopping and resuming
 
-Save each stage as soon as it is confirmed. If the person stops in stage 3, offer to save the agreed rules first, in `mwp/content/notes.md`; delete that file, with their consent, once the tasks hold everything.
+Save each stage as soon as it is confirmed. If the person stops in stage 3, offer to save the agreed rules first, in `mwp/content/notes.md`; delete that file, with their consent, once the modules hold everything.
 
 To resume, read what is in `mwp/`, run `mwp lint` to find the `{{placeholders}}` still open, recap in a few lines and continue from the first incomplete stage.
 
 ## Finishing
 
-Run `mwp map --check` and `mwp lint`, and fix the errors. Warnings about code paths that do not exist yet are expected. Then tell the person:
+Check that every *planned* mark names a task and that this task cites the rule. Run `mwp map --check` and `mwp lint`, and fix the errors. Warnings about code paths that do not exist yet are expected. Then tell the person:
 
 - what the project is, in two or three sentences, as a last check;
 - the modules and the tasks created, in order;

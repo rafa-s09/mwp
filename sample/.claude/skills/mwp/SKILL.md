@@ -36,7 +36,7 @@ When asked to execute `Task-261215-k7m3`:
 4. **Plan, for L and XL.** Write the plan (L in `## Plan`, XL in a transient SPEC), run `mwp task block <task ID> "waiting for plan approval"` so the modules are free meanwhile, and stop. Once a person sets `plan_approved:`, run `mwp task start <task ID>` again. Never write that field yourself.
 5. **Test first, for M and up.** Get each ID with `mwp next TEST`, write the test, and confirm it fails for the expected reason. For XS and S new tests are optional.
 6. **Implement**, writing only what belongs to the task's `modules:`.
-7. **Update the modules**: rules, `## Tests` table, `updated:` and a changelog row with the task ID. Anything still true after the task belongs in the module, not only in the task. Incorporate or archive the task's transient SPECs.
+7. **Update the modules**: rules (remove the *planned* mark from each one the task implemented), `## Tests` table, `updated:` and a changelog row with the task ID. Anything still true after the task belongs in the module, not only in the task. Incorporate or archive the task's transient SPECs.
 8. **Verify each criterion** and only then check it, `- [x]`:
    - `[auto: TEST-...]`: that test passes.
    - `[manual]`: follow its `Verify:` steps.
